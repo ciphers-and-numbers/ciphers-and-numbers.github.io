@@ -256,9 +256,12 @@ const CN = (() => {
       if (ID_RE.test(idEl.value)) store.set("cn-student-id", idEl.value);
       showId();
       renderProgress();
-      if (ID_RE.test(idEl.value) && idEl.value !== asked) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
+      if (!ID_RE.test(idEl.value)) asked = ""; // 학번을 지웠다가 다시 쓰면 다시 물어본다
+      else if (idEl.value !== asked) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
     });
     showId();
+    // 이 기기에 학번이 이미 저장돼 있고 칸이 모두 비어 있으면(다른 기기에서 하던 경우) 바로 불러온다
+    if (ID_RE.test(idEl.value) && !fields().some(el => el.value.trim())) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
     // 같은 내용을 두 번 내지 않도록, 마지막으로 제출에 성공한 내용의 지문을 기기에 남깁니다.
     const SENT = "cn-sent-" + lesson;
     const signOf = (id, answers, drawings) => {
