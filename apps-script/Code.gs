@@ -5,6 +5,8 @@
  *   { action: "check",  lesson, item, answer }  → { ok, correct }
  *   { action: "submit", subId, lesson, studentId, answers, attempts, drawings, clientTime } → { ok, count }
  *   { action: "status", subId, lesson }        → { ok, found, count }  (제출이 저장됐는지 확인)
+ *   { action: "load",   lesson, studentId }     → { ok, found, answers, attempts, time, count }
+ *                                                  (그 학번의 그 차시 마지막 제출을 돌려줌. 손그림·점수는 빼고)
  *
  * 시트 구성
  *   <차시 폴더이름> 탭 : 제출시각 | 차시 | 학번 | 제출 횟수 | 문항들… | 점수
@@ -32,6 +34,7 @@ function doPost(e) {
     if (d.action === "check") return out_(check_(d));
     if (d.action === "status") return out_(status_(d));
     if (d.action === "submit") return out_(submit_(d));
+    if (d.action === "load") return out_(load_(d));
     return out_({ ok: false, error: "알 수 없는 요청" });
   } catch (err) {
     console.error(err);
@@ -161,7 +164,7 @@ function submit_(d) {
       if (h === SCORE) return score;
       if (h.endsWith(" (그림)")) return drawLinks[h.slice(0, -5)] || "";
       if (h.endsWith(" (시도)")) return attempts[h.slice(0, -5)] != null ? attempts[h.slice(0, -5)] : "";
-      return answers[h] != null ? String(answers[h]) : "";
+      return answers[h] != null && String(answers[h]) !== "" ? "'" + String(answers[h]) : "";
     });
     sh.appendRow(row);
     if (subKey) cache.put(subKey, String(count), 21600); // 6시간 동안 같은 제출 무시
@@ -170,6 +173,33 @@ function submit_(d) {
   } finally {
     lock.release();
   }
+}
+
+/** 그 학번이 그 차시에 마지막으로 낸 답을 돌려줍니다. (다른 기기에서 이어 하기) */
+function load_(d) {
+  const id = String(d.studentId || "");
+  if (!ID_RE.test(id)) return { ok: false, error: "학번 형식 오류" };
+  const sh = ss_().getSheetByName(d.lesson);
+  if (!sh || sh.getLastRow() < 2) return { ok: true, found: false };
+  const range = sh.getDataRange();
+  const shown = range.getDisplayValues(); // 화면에 보이는 글자 그대로
+  const raw = range.getValues();
+  const h = shown[0].map(String);
+  const iId = h.indexOf("학번"), iTime = h.indexOf("제출시각"), iCount = h.indexOf("제출 횟수");
+  for (let r = shown.length - 1; r >= 1; r--) {
+    if (String(shown[r][iId]).replace(/^'/, "").trim() !== id) continue;
+    const answers = {}, attempts = {};
+    h.forEach((name, c) => {
+      if (FIXED.indexOf(name) >= 0 || name === SCORE || name.endsWith(" (그림)")) return;
+      const v = shown[r][c];
+      if (name.endsWith(" (시도)")) { if (v !== "") attempts[name.slice(0, -5)] = v; return; }
+      answers[name] = v;
+    });
+    const t = raw[r][iTime];
+    return { ok: true, found: true, answers: answers, attempts: attempts,
+             time: t instanceof Date ? t.toISOString() : String(t), count: Number(raw[r][iCount]) || 0 };
+  }
+  return { ok: true, found: false };
 }
 
 function drawFolder_() {

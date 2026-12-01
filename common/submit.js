@@ -28,6 +28,7 @@ const CN = (() => {
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   const QUEUE = "cn-queue";
+  const restoreMark = {}; // 문항 이름 → "맞음" 표시를 지금 답에 맞게 다시 그리는 함수
 
   function post(body) {
     if (!WEB_APP_URL) return Promise.reject(new Error("no-url"));
@@ -90,12 +91,14 @@ const CN = (() => {
           if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); btn.click(); }
         });
       }
-      // 새로고침해도, 맞힌 답이 그대로면 "맞음" 표시를 되살린다
-      const prev = attempts[name];
-      if (input && prev && prev.solved && prev.answer != null && prev.answer === input.value.trim()) {
-        checked = prev.answer;
-        setTimeout(() => { if (input.value.trim() === prev.answer) { mark.textContent = "맞음 ✓"; mark.className = "check-mark ok"; } }, 0);
-      }
+      // 새로고침하거나 제출한 답을 불러와도, 맞힌 답이 그대로면 "맞음" 표시를 되살린다
+      restoreMark[name] = () => {
+        const prev = attempts[name];
+        if (input && prev && prev.solved && prev.answer != null && prev.answer === input.value.trim()) {
+          checked = prev.answer; mark.textContent = "맞음 ✓"; mark.className = "check-mark ok";
+        } else { checked = null; mark.textContent = ""; mark.className = "check-mark"; }
+      };
+      setTimeout(restoreMark[name], 0);
       btn.addEventListener("click", () => {
         if (!input || !input.value.trim()) { mark.textContent = "답을 먼저 쓰세요"; mark.className = "check-mark"; return; }
         if (!WEB_APP_URL) { mark.textContent = "채점 준비 중"; mark.className = "check-mark"; return; }
@@ -247,11 +250,13 @@ const CN = (() => {
       else if (!ID_RE.test(v)) sayId("학번을 다시 확인하세요. 예) 1반 5번 → 10105", "error");
       else sayId(`${+v.slice(1, 3)}반 ${+v.slice(3)}번 학생, 반가워요!`, "ok");
     };
+    let asked = ""; // 이미 서버에 물어본 학번 (같은 학번으로 여러 번 묻지 않음)
     idEl.addEventListener("input", () => {
       idEl.value = idEl.value.replace(/\D/g, "").slice(0, 5);
       if (ID_RE.test(idEl.value)) store.set("cn-student-id", idEl.value);
       showId();
       renderProgress();
+      if (ID_RE.test(idEl.value) && idEl.value !== asked) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
     });
     showId();
     // 같은 내용을 두 번 내지 않도록, 마지막으로 제출에 성공한 내용의 지문을 기기에 남깁니다.
@@ -319,6 +324,42 @@ const CN = (() => {
         })
         .finally(() => { btn.disabled = false; });
     });
+  }
+
+  // 다른 기기에서 이어 하기: 그 학번이 이 차시에 마지막으로 제출한 답을 시트에서 불러온다.
+  // 인터넷이 없거나 제출 기록이 없으면 아무것도 하지 않는다. (손그림은 불러오지 않음)
+  function loadSubmitted(id, sayId, showId) {
+    if (!WEB_APP_URL) return;
+    post({ action: "load", lesson, studentId: id })
+      .then(res => {
+        if (!res || !res.ok || !res.found || !res.answers) return;
+        const els = fields().filter(el => res.answers[el.dataset.q] != null);
+        if (!els.length) return;
+        const same = els.every(el => el.value.trim() === String(res.answers[el.dataset.q]).trim());
+        if (same) return;
+        const written = fields().some(el => el.value.trim());
+        const when = new Date(res.time);
+        const whenText = isNaN(when) ? "전에" : when.toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }) + "에";
+        if (written && !confirm(`${whenText} 제출한 답이 있어요. 불러올까요?\n지금 이 화면에 쓴 답은 제출한 답으로 바뀝니다.`)) return;
+        els.forEach(el => {
+          el.value = String(res.answers[el.dataset.q]);
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+        Object.keys(res.attempts || {}).forEach(k => {
+          const v = String(res.attempts[k]);
+          const m = v.match(/^미해결\((\d+)\)$/);
+          if (m) attempts[k] = { tries: +m[1], solved: false };
+          else if (/^\d+$/.test(v)) attempts[k] = { tries: +v, solved: true, answer: String(res.answers[k] ?? "").trim() };
+        });
+        Object.values(restoreMark).forEach(f => f());
+        saveDraft();
+        renderProgress();
+        showId();
+        const draw = document.querySelector("canvas[data-draw]") ? " 손그림은 불러오지 않아요." : "";
+        sayId(`${+id.slice(1, 3)}반 ${+id.slice(3)}번 학생, ${whenText} 제출한 답을 불러왔어요. (${res.count}번째 제출)${draw}`, "ok");
+      })
+      .catch(() => {});
   }
 
   function init(opts) {
