@@ -22,6 +22,7 @@ Claude(또는 Claude Code)가 이 저장소를 수정할 때 따르는 규칙입
 | `app-template/` | 새 앱의 빈 틀 | 복사해서 사용, 원본은 남겨 둠 |
 | `<앱폴더>/index.html` | 각 수학 앱 | 앱마다 폴더 하나 |
 | `thumbnails/<앱폴더>.png` | 카드 썸네일 | 선택 |
+| `tools/build-offline.py` | 사이트 전체 오프라인판(`learning-fair/ciphers-and-numbers-offline.html`) 만들기 | 사이트를 고친 뒤 오프라인판도 바꿀 때 실행 |
 
 ## 새 앱 추가 규칙
 1. 앱은 저장소 최상위의 `<영문-폴더이름>/index.html`로 저장한다. 폴더 이름은 영어 소문자·숫자·하이픈만 쓴다.
