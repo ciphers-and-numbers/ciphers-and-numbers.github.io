@@ -538,6 +538,7 @@ html.gate-locked .gate{
 .gate-msg{min-height:1.6em;margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--muted)}
 .gate-msg.ok{color:#32724f}.gate-msg.no{color:#b44634}
 .gate-other{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px}
+.gate-links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .gate-note{margin:4px 0 0;font-size:12px;color:var(--muted)}
 
 /* 검색창: 누르면 테두리로 표시, 아래에 학번 검색 안내 */

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=8">
+  <link rel="stylesheet" href="./style.css?v=9">
   <!-- 입구의 암호 문제: 아직 풀지 않은 기기에서는 자료 목록을 가립니다 -->
   <script>
     try { if (localStorage.getItem("cn-gate") !== "ok") document.documentElement.classList.add("gate-locked"); }
@@ -32,8 +32,11 @@
         <button type="submit">열기</button>
       </form>
       <p class="gate-msg" id="gateMsg" aria-live="polite"></p>
-      <button type="button" class="gate-other" id="gateOther">다른 문제로 바꾸기</button>
-      <p class="gate-note">한 번 풀면 이 기기에서는 다시 묻지 않아요.</p>
+      <div class="gate-links">
+        <button type="button" class="gate-other" id="gateOther">다른 문제로 바꾸기</button>
+        <button type="button" class="gate-other" id="gateSkip">건너뛰기</button>
+      </div>
+      <p class="gate-note">한 번 풀면 이 기기에서는 다시 묻지 않아요. 건너뛰면 다음에 다시 물어요.</p>
     </div>
   </section>
   <header class="site-header">
@@ -182,7 +185,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="./site-config.js?v=25"></script>
 <script src="./script.js?v=7"></script>
-  <script src="./gate.js?v=3"></script>
+  <script src="./gate.js?v=4"></script>
 <script src="./hero-reel.js?v=8"></script>
 </body>
 </html>

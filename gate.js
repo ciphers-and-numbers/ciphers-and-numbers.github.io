@@ -21,6 +21,13 @@
     $("gateEx").textContent = `예) ${shift("A", k)} → A,  ${shift("B", k)} → B · A보다 왼쪽은 Z로 이어져요. (A → ${shift("A", -k)})`;
     $("gateInput").value = ""; $("gateMsg").textContent = ""; $("gateMsg").className = "gate-msg";
   }
+  // 문 열기. 주소에 #tools가 붙어 있어도 맨 위(첫 화면 그림)부터 보이게 한다.
+  function open() {
+    root.classList.remove("gate-locked"); gate.hidden = true;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    root.style.scrollBehavior = "auto"; window.scrollTo(0, 0);
+    requestAnimationFrame(() => { window.scrollTo(0, 0); root.style.scrollBehavior = ""; });
+  }
   function check() {
     const [c, k] = PUZZLES[cur];
     const v = $("gateInput").value.toUpperCase().replace(/[^A-Z]/g, "");
@@ -28,12 +35,7 @@
     if (shift(v, k) === c) {
       try { localStorage.setItem(KEY, "ok"); } catch (e) {}
       $("gateMsg").textContent = "풀었어요! 문이 열립니다."; $("gateMsg").className = "gate-msg ok";
-      setTimeout(() => { root.classList.remove("gate-locked"); gate.hidden = true;
-        // 문이 열리면 맨 위(첫 화면 그림)부터 보이게 한다. 주소에 #tools가 붙어 있어도 아래로 내려가지 않는다.
-        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-        root.style.scrollBehavior = "auto"; window.scrollTo(0, 0);
-        requestAnimationFrame(() => { window.scrollTo(0, 0); root.style.scrollBehavior = ""; });
-      }, 600);
+      setTimeout(open, 600);
       return;
     }
     const first = shift(c[0], -k);
@@ -48,5 +50,7 @@
   $("gateAlpha").innerHTML = [...A].map(l => `<span>${l}</span>`).join("");
   $("gateForm").addEventListener("submit", e => { e.preventDefault(); check(); });
   $("gateOther").addEventListener("click", pick);
+  // 건너뛰기: 이번에만 그냥 들어간다. (기기에 기억하지 않으므로 다음에 다시 물음)
+  $("gateSkip").addEventListener("click", open);
   pick();
 })();
