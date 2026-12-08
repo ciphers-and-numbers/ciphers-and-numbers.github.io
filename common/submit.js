@@ -257,7 +257,13 @@ const CN = (() => {
       showId();
       renderProgress();
       if (!ID_RE.test(idEl.value)) asked = ""; // 학번을 지웠다가 다시 쓰면 다시 물어본다
-      else if (idEl.value !== asked) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
+      else if (idEl.value !== asked) {
+        asked = idEl.value;
+        // 다른 학번으로 불러온 답이 화면에 있으면 지운다 (친구 답을 불러와 내 학번으로 내지 못하게)
+        const from = store.get("cn-loaded-" + lesson, "");
+        if (from && from !== idEl.value) { clearLoaded(); sayId(`다른 학번(${from})으로 불러온 답은 지웠어요. 내 학번으로 제출한 답이 있으면 불러올게요.`, "error"); }
+        loadSubmitted(idEl.value, sayId, showId);
+      }
     });
     showId();
     // 이 기기에 학번이 이미 저장돼 있고 칸이 모두 비어 있으면(다른 기기에서 하던 경우) 바로 불러온다
@@ -276,6 +282,11 @@ const CN = (() => {
         say("첫 화면에서 학번 5자리를 바르게 써 주세요. 예) 1반 5번 → 10105", "error");
         if (typeof onBadId === "function") onBadId();
         idEl.focus(); return;
+      }
+      const loadedFrom = store.get("cn-loaded-" + lesson, "");
+      if (loadedFrom && loadedFrom !== id) {
+        say(`다른 학번(${loadedFrom})으로 불러온 답은 낼 수 없어요. 첫 화면 학번을 다시 확인하세요.`, "error");
+        return;
       }
       store.set("cn-student-id", id);
       const { answers, drawings } = collect();
@@ -356,6 +367,7 @@ const CN = (() => {
           else if (/^\d+$/.test(v)) attempts[k] = { tries: +v, solved: true, answer: String(res.answers[k] ?? "").trim() };
         });
         Object.values(restoreMark).forEach(f => f());
+        store.set("cn-loaded-" + lesson, id); // 이 화면의 답은 이 학번에서 불러온 것
         saveDraft();
         renderProgress();
         showId();
@@ -363,6 +375,20 @@ const CN = (() => {
         sayId(`${+id.slice(1, 3)}반 ${+id.slice(3)}번 학생, ${whenText} 제출한 답을 불러왔어요. (${res.count}번째 제출)${draw}`, "ok");
       })
       .catch(() => {});
+  }
+
+  // 다른 학번에서 불러온 답을 모두 지운다.
+  function clearLoaded() {
+    fields().forEach(el => {
+      el.value = "";
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    Object.keys(attempts).forEach(k => delete attempts[k]);
+    Object.values(restoreMark).forEach(f => f());
+    store.set("cn-loaded-" + lesson, "");
+    saveDraft();
+    renderProgress();
   }
 
   function init(opts) {
