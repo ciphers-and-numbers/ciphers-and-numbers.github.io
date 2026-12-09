@@ -329,3 +329,17 @@ applySiteConfig();
 initializeSubjects();
 els.count.textContent = SHOWN_TOOLS.length;
 renderTools();
+
+/* 화면 꺼짐 방지 (러닝페어 부스 태블릿용): 이 페이지가 보이는 동안 화면이 꺼지지 않게 한다.
+   지원하지 않는 브라우저에서는 아무 일도 하지 않는다. 다른 앱에 갔다 오거나 화면을 누르면 다시 건다. */
+(function () {
+  if (!("wakeLock" in navigator)) return;
+  let lock = null;
+  const keep = () => {
+    if (document.visibilityState !== "visible" || (lock && !lock.released)) return;
+    navigator.wakeLock.request("screen").then(l => { lock = l; }).catch(() => {});
+  };
+  keep();
+  document.addEventListener("visibilitychange", keep);
+  ["pointerdown", "keydown"].forEach(t => document.addEventListener(t, keep, { passive: true }));
+})();
