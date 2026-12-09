@@ -17,6 +17,9 @@
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8qyRpI9g4y6S4MqrMumLNqxovFefAq2peDS1pa3sEOzJbEnvRXZTMc19ny-BmIJZb/exec"; // 앱스크립트 웹앱 배포 후 "https://script.google.com/macros/s/.../exec" 를 넣습니다.
 
 const CN = (() => {
+  // 학번으로 제출한 답 불러오기: 러닝페어(12/10) 외부 공개 동안 끔. 다른 사람이 학번만 써서 학생 답을 볼 수 없게.
+  // 수업에서 다시 쓰려면 true로 바꾸고 페이지들의 submit.js 버전 번호를 올린다.
+  const LOAD_ENABLED = false;
   const ID_RE = /^1(0[1-6])(0[1-9]|[12][0-9]|30)$/;
   let lesson = "";
   let onBadId = null;
@@ -261,7 +264,7 @@ const CN = (() => {
         asked = idEl.value;
         // 다른 학번으로 불러온 답이 화면에 있으면 지운다 (친구 답을 불러와 내 학번으로 내지 못하게)
         const from = store.get("cn-loaded-" + lesson, "");
-        if (from && from !== idEl.value) { clearLoaded(); sayId(`다른 학번(${from})으로 불러온 답은 지웠어요. 내 학번으로 제출한 답이 있으면 불러올게요.`, "error"); }
+        if (from && from !== idEl.value) { clearLoaded(); sayId(`다른 학번(${from})으로 불러온 답은 지웠어요.${LOAD_ENABLED ? ' 내 학번으로 제출한 답이 있으면 불러올게요.' : ''}`, "error"); }
         loadSubmitted(idEl.value, sayId, showId);
       }
     });
@@ -343,7 +346,7 @@ const CN = (() => {
   // 다른 기기에서 이어 하기: 그 학번이 이 차시에 마지막으로 제출한 답을 시트에서 불러온다.
   // 인터넷이 없거나 제출 기록이 없으면 아무것도 하지 않는다. (손그림은 불러오지 않음)
   function loadSubmitted(id, sayId, showId) {
-    if (!WEB_APP_URL) return;
+    if (!LOAD_ENABLED || !WEB_APP_URL) return;
     post({ action: "load", lesson, studentId: id })
       .then(res => {
         if (!res || !res.ok || !res.found || !res.answers) return;
