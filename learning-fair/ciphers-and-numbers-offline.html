@@ -465,20 +465,16 @@ footer div{
   left:50%;
   top:50%;
   transform:translate(-50%,-50%);
-  width:min(390px,calc(100% - 32px));
-  padding:30px;
+  width:max-content;
+  max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 16px);
+  padding:12px 12px 12px;
   border-radius:20px;
   background:var(--paper);
   text-align:center;
 }
-.qr-kicker{
-  margin:0;
-  color:#8a8d90;
-  font-family:"IBM Plex Mono",monospace;
-  font-size:10px;
-  letter-spacing:.16em;
-}
-.qr-dialog h3{margin:10px 0 18px;font-size:21px}
+.qr-kicker{display:none}
+.qr-dialog h3{margin:0 0 10px;font-size:20px;line-height:1.3}
 .qr-box{
   width:220px;
   height:220px;
@@ -489,9 +485,9 @@ footer div{
   border-radius:12px;
   background:#fff;
 }
-.qr-box img,.qr-box canvas{max-width:190px;max-height:190px}
-.qr-url{margin:16px 0;color:var(--muted);font-size:12px;line-height:1.6;word-break:break-all}
-.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr-box img,.qr-box canvas{display:block;max-width:100%;height:auto}
+.qr-url{margin:8px 0 10px;color:var(--muted);font-size:12px;line-height:1.5;word-break:break-all}
+.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto}
 .qr-actions button{min-height:44px}
 
 /* ---------- responsive ---------- */
@@ -552,6 +548,7 @@ html.gate-locked .gate{
 .gate-msg{min-height:1.6em;margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--muted)}
 .gate-msg.ok{color:#32724f}.gate-msg.no{color:#b44634}
 .gate-other{font:inherit;font-size:13px;font-weight:700;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px}
+.gate-links{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
 .gate-note{margin:4px 0 0;font-size:12px;color:var(--muted)}
 
 /* 검색창: 누르면 테두리로 표시, 아래에 학번 검색 안내 */
@@ -1241,6 +1238,23 @@ function escapeHtml(value) {
 
 /* ---------- QR ---------- */
 
+function qrSize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  return Math.max(180, Math.floor(Math.min(w * 0.9, w - 40, h * 0.9 - 140)));
+}
+
+function drawQr(url) {
+  const size = qrSize();
+  els.qrCode.innerHTML = "";
+  els.qrCode.style.width = els.qrCode.style.height = size + "px";
+  const inner = size - 32;
+  new QRCode(els.qrCode, { text: url, width: inner, height: inner, correctLevel: QRCode.CorrectLevel.M });
+}
+
+window.addEventListener("resize", () => {
+  if (!els.modal.hidden && currentQrUrl && window.QRCode) drawQr(currentQrUrl);
+});
+
 function openQr(title, url) {
   currentQrUrl = url;
   els.qrTitle.textContent = title;
@@ -1248,7 +1262,7 @@ function openQr(title, url) {
   els.qrCode.innerHTML = "";
 
   if (window.QRCode) {
-    new QRCode(els.qrCode, { text: url, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
+    drawQr(url);
   } else {
     els.qrCode.textContent = "QR 라이브러리를 불러오지 못했습니다.";
   }
@@ -1585,7 +1599,7 @@ renderTools();
 #cnApp iframe{position:absolute;left:0;right:0;bottom:0;top:56px;width:100%;height:calc(100% - 56px);border:0;background:#fff}
 @media (max-width:620px){#cnApp .bar .note{display:none} .cn-btn{font-size:13px;padding:9px 12px}}
 </style>
-<div id="cnOff"><span class="tag">오프라인판 · 2026년 12월 8일 기준</span><button class="cn-btn" type="button" data-cn="qr">사이트 QR</button><button class="cn-btn" type="button" data-cn="reset">처음부터 (답 지우기)</button></div>
+<div id="cnOff"><span class="tag">오프라인판 · 2026년 12월 9일 기준</span><button class="cn-btn" type="button" data-cn="qr">사이트 QR</button><button class="cn-btn" type="button" data-cn="reset">처음부터 (답 지우기)</button></div>
 <div id="cnApp" role="dialog" aria-label="자료 보기"><div class="bar"><button class="cn-btn dark" type="button" data-cn="home">← 홈으로</button><span class="ttl" id="cnTitle"></span><span class="note">제출은 인터넷이 될 때만 전송돼요</span><button class="cn-btn" type="button" data-cn="qr">사이트 QR</button><button class="cn-btn" type="button" data-cn="reset">처음부터</button></div><iframe id="cnFrame" title="자료"></iframe></div>
 <script>
 (function(){

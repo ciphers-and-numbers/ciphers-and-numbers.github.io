@@ -251,6 +251,23 @@ function escapeHtml(value) {
 
 /* ---------- QR ---------- */
 
+function qrSize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  return Math.max(180, Math.floor(Math.min(w * 0.9, w - 40, h * 0.9 - 140)));
+}
+
+function drawQr(url) {
+  const size = qrSize();
+  els.qrCode.innerHTML = "";
+  els.qrCode.style.width = els.qrCode.style.height = size + "px";
+  const inner = size - 32;
+  new QRCode(els.qrCode, { text: url, width: inner, height: inner, correctLevel: QRCode.CorrectLevel.M });
+}
+
+window.addEventListener("resize", () => {
+  if (!els.modal.hidden && currentQrUrl && window.QRCode) drawQr(currentQrUrl);
+});
+
 function openQr(title, url) {
   currentQrUrl = url;
   els.qrTitle.textContent = title;
@@ -258,7 +275,7 @@ function openQr(title, url) {
   els.qrCode.innerHTML = "";
 
   if (window.QRCode) {
-    new QRCode(els.qrCode, { text: url, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M });
+    drawQr(url);
   } else {
     els.qrCode.textContent = "QR 라이브러리를 불러오지 못했습니다.";
   }

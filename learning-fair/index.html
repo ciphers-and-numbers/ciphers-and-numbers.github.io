@@ -27,6 +27,11 @@
   h2{font-size:19px;margin:0 0 8px}
   ol{margin:0;padding-left:22px} li{margin-bottom:6px}
   b{font-weight:700}
+  .imgs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}
+  .imgs a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+  .imgs img{display:block;width:100%;height:auto;border-radius:6px}
+  .imgs span{display:block;text-align:center;font-weight:700;font-size:15px;margin-top:6px}
+  @media(max-width:520px){.imgs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -48,6 +53,19 @@
     <p style="margin:0 0 12px;color:var(--muted)">홈페이지의 수업 자료와 학생 웹앱 21개가 파일 하나에 들어 있어요. 인터넷이 없어도 열려요. 영상은 인터넷이 될 때만 보이고, 제출은 전송되지 않아요. 손님이 바뀌면 화면 오른쪽 아래 <b>처음부터 (답 지우기)</b>를 눌러 주세요.</p>
     <div class="btns">
       <a class="btn sub2" href="ciphers-and-numbers-offline.html" download="ciphers-and-numbers-offline.html">⬇ 오프라인판 다운로드</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>부스 안내 이미지 (메인 QR · 홈페이지 사용설명서)</h2>
+    <p style="margin:0 0 12px;color:var(--muted)">부스에 붙이거나 화면에 띄워 두세요. 손님이 QR을 찍으면 홈페이지로 들어가고, 사용설명서에는 둘러보는 순서와 발표한 친구들의 암호 웹앱(학번 검색)이 적혀 있어요. 그림을 누르면 크게 보여요.</p>
+    <div class="imgs">
+      <a href="main-qr.png" target="_blank" rel="noopener"><img src="main-qr.png" alt="암호와 수 메인 QR" loading="lazy"><span>메인 QR</span></a>
+      <a href="site-guide.png" target="_blank" rel="noopener"><img src="site-guide.png" alt="암호와 수 홈페이지 사용설명서" loading="lazy"><span>홈페이지 사용설명서 (A4)</span></a>
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="main-qr.png" download="암호와수_메인_QR.png">⬇ 메인 QR 이미지</a>
+      <a class="btn ghost" href="site-guide.png" download="암호와수_홈페이지_사용설명서.png">⬇ 사용설명서 이미지</a>
     </div>
   </div>
 

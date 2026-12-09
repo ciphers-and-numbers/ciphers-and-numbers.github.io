@@ -451,20 +451,16 @@ footer div{
   left:50%;
   top:50%;
   transform:translate(-50%,-50%);
-  width:min(390px,calc(100% - 32px));
-  padding:30px;
+  width:max-content;
+  max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 16px);
+  padding:12px 12px 12px;
   border-radius:20px;
   background:var(--paper);
   text-align:center;
 }
-.qr-kicker{
-  margin:0;
-  color:#8a8d90;
-  font-family:"IBM Plex Mono",monospace;
-  font-size:10px;
-  letter-spacing:.16em;
-}
-.qr-dialog h3{margin:10px 0 18px;font-size:21px}
+.qr-kicker{display:none}
+.qr-dialog h3{margin:0 0 10px;font-size:20px;line-height:1.3}
 .qr-box{
   width:220px;
   height:220px;
@@ -475,9 +471,9 @@ footer div{
   border-radius:12px;
   background:#fff;
 }
-.qr-box img,.qr-box canvas{max-width:190px;max-height:190px}
-.qr-url{margin:16px 0;color:var(--muted);font-size:12px;line-height:1.6;word-break:break-all}
-.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qr-box img,.qr-box canvas{display:block;max-width:100%;height:auto}
+.qr-url{margin:8px 0 10px;color:var(--muted);font-size:12px;line-height:1.5;word-break:break-all}
+.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:0 auto}
 .qr-actions button{min-height:44px}
 
 /* ---------- responsive ---------- */
