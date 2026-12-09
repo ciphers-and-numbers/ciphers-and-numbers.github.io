@@ -391,6 +391,33 @@ const CN = (() => {
     renderProgress();
   }
 
+  // 체험용 "처음부터" 버튼: 이 기기(브라우저)에 남은 이 차시의 답·학번을 지우고 처음 화면으로 다시 연다.
+  // 보내지 못한 제출(cn-queue)과 메인 입구 암호(cn-gate)는 지우지 않는다. 오프라인판(srcdoc)에는 자체 버튼이 있어 넣지 않는다.
+  function setupReset() {
+    if (location.protocol === "about:" || document.getElementById("cnResetBtn")) return;
+    const st = document.createElement("style");
+    st.textContent = "#cnResetBtn{flex:none;align-self:center;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 14px;border:1px solid #c9c4b8;border-radius:999px;background:#fbf9f3;color:#15171a;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}#cnResetBtn:hover{background:#e7e3d9}#cnResetBtn.float{position:fixed;top:10px;right:10px;z-index:50}@media(max-width:520px){#cnResetBtn{min-height:36px;padding:0 11px;font-size:13px}}";
+    document.head.appendChild(st);
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "cnResetBtn"; b.textContent = "↺ 처음부터";
+    b.title = "이 기기에 남아 있는 답과 학번을 지우고 처음부터 해요";
+    b.setAttribute("aria-label", "이 기기에 남은 답 지우고 처음부터");
+    const bar = document.querySelector(".topbar");
+    if (bar) { const badge = bar.querySelector(".badge"); badge ? bar.insertBefore(b, badge) : bar.appendChild(b); }
+    else { b.classList.add("float"); document.body.appendChild(b); }
+    b.addEventListener("click", () => {
+      if (!confirm("이 기기에 남아 있는 답과 학번을 모두 지우고 처음부터 할까요?\n(이미 제출한 답은 지워지지 않아요)")) return;
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k === "cn-student-id" || /^cn-(draft|loaded|sent)-/.test(k)) localStorage.removeItem(k);
+        });
+        sessionStorage.clear();
+      } catch (e) {}
+      fields().forEach(el => { el.value = ""; });
+      location.replace(location.pathname + location.search);
+    });
+  }
+
   function init(opts) {
     lesson = opts.lesson;
     onBadId = opts.onBadId || null;
@@ -416,6 +443,7 @@ const CN = (() => {
     setupChecks();
     setupDrawings();
     setupSubmit();
+    setupReset();
     renderProgress();
     flushQueue();
     window.addEventListener("online", flushQueue);
