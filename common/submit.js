@@ -233,7 +233,7 @@ const CN = (() => {
     store.set(QUEUE, q);
     if (!q.length || !WEB_APP_URL) return Promise.resolve(0);
     return q.reduce((p, item) => p.then(left =>
-      post(item).then(res => (res.ok ? left : left.concat([item]))).catch(() => left.concat([item]))
+      post(item).then(res => (res.ok || res.error === "학번 형식 오류" ? left : left.concat([item]))).catch(() => left.concat([item]))
     ), Promise.resolve([])).then(left => { store.set(QUEUE, left); return q.length - left.length; });
   }
 
@@ -324,6 +324,8 @@ const CN = (() => {
         .catch(() => (left > 1 ? confirmSaved(left - 1) : 0));
       post(body)
         .then(res => {
+          // 시트 쪽이 우리 반 학번만 받는 경우(손님 학번): 오류 대신 체험 완료로 안내하고 보관하지 않는다
+          if (!res.ok && res.error === "학번 형식 오류") { store.set(SENT, sign); say("체험해 주셔서 고마워요! 😊", "ok"); return; }
           if (!res.ok) throw new Error(res.error || "fail");
           done(res.count);
         })
