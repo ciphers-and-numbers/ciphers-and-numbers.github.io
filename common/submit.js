@@ -20,7 +20,9 @@ const CN = (() => {
   // 학번으로 제출한 답 불러오기: 러닝페어(12/10) 외부 공개 동안 끔. 다른 사람이 학번만 써서 학생 답을 볼 수 없게.
   // 수업에서 다시 쓰려면 true로 바꾸고 페이지들의 submit.js 버전 번호를 올린다.
   const LOAD_ENABLED = false;
-  const ID_RE = /^1(0[1-6])(0[1-9]|[12][0-9]|30)$/;
+  const ID_RE = /^1(0[1-6])(0[1-9]|[12][0-9]|30)$/; // 우리 반 학번 (1학년 1~6반) → "n반 m번"으로 보여 줌
+  // 제출은 숫자 5자리면 모두 받는다 (러닝페어 손님 등). 세특에서는 '세특_제외' 규칙으로 거른다.
+  const OK_ID = /^\d{5}$/;
   let lesson = "";
   let onBadId = null;
   let goto = null;
@@ -174,7 +176,7 @@ const CN = (() => {
         return !!(a && a.solved && a.answer === v);
       }).length;
       const idEl = sl.querySelector("#studentId");
-      if (idEl) { f.push(idEl); if (ID_RE.test(idEl.value)) filled++; }
+      if (idEl) { f.push(idEl); if (OK_ID.test(idEl.value)) filled++; }
       return { i, total: f.length, filled, optional: sl.hasAttribute("data-optional"), title: sl.dataset.title || "" };
     });
   }
@@ -247,19 +249,19 @@ const CN = (() => {
     const sayId = (t, cls) => { if (idStatus) { idStatus.textContent = t; idStatus.className = "status " + (cls || ""); } };
     const showId = () => {
       const v = idEl.value;
-      if (idView) idView.textContent = ID_RE.test(v) ? `${v} (${+v.slice(1, 3)}반 ${+v.slice(3)}번)` : "아직 입력하지 않았어요";
+      if (idView) idView.textContent = ID_RE.test(v) ? `${v} (${+v.slice(1, 3)}반 ${+v.slice(3)}번)` : OK_ID.test(v) ? v : "아직 입력하지 않았어요";
       if (!v) sayId("");
       else if (v.length < 5) sayId("5자리를 모두 써 주세요.");
-      else if (!ID_RE.test(v)) sayId("학번을 다시 확인하세요. 예) 1반 5번 → 10105", "error");
+      else if (!ID_RE.test(v)) sayId(`학번 ${v}, 반가워요!`, "ok");
       else sayId(`${+v.slice(1, 3)}반 ${+v.slice(3)}번 학생, 반가워요!`, "ok");
     };
     let asked = ""; // 이미 서버에 물어본 학번 (같은 학번으로 여러 번 묻지 않음)
     idEl.addEventListener("input", () => {
       idEl.value = idEl.value.replace(/\D/g, "").slice(0, 5);
-      if (ID_RE.test(idEl.value)) store.set("cn-student-id", idEl.value);
+      if (OK_ID.test(idEl.value)) store.set("cn-student-id", idEl.value);
       showId();
       renderProgress();
-      if (!ID_RE.test(idEl.value)) asked = ""; // 학번을 지웠다가 다시 쓰면 다시 물어본다
+      if (!OK_ID.test(idEl.value)) asked = ""; // 학번을 지웠다가 다시 쓰면 다시 물어본다
       else if (idEl.value !== asked) {
         asked = idEl.value;
         // 다른 학번으로 불러온 답이 화면에 있으면 지운다 (친구 답을 불러와 내 학번으로 내지 못하게)
@@ -270,7 +272,7 @@ const CN = (() => {
     });
     showId();
     // 이 기기에 학번이 이미 저장돼 있고 칸이 모두 비어 있으면(다른 기기에서 하던 경우) 바로 불러온다
-    if (ID_RE.test(idEl.value) && !fields().some(el => el.value.trim())) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
+    if (OK_ID.test(idEl.value) && !fields().some(el => el.value.trim())) { asked = idEl.value; loadSubmitted(idEl.value, sayId, showId); }
     // 같은 내용을 두 번 내지 않도록, 마지막으로 제출에 성공한 내용의 지문을 기기에 남깁니다.
     const SENT = "cn-sent-" + lesson;
     const signOf = (id, answers, drawings) => {
@@ -281,8 +283,8 @@ const CN = (() => {
     let askedBlank = ""; // 빈칸이 있다고 한 번 알려 준 내용 (같은 내용으로 한 번 더 누르면 제출)
     btn.addEventListener("click", () => {
       const id = idEl.value.trim();
-      if (!ID_RE.test(id)) {
-        say("첫 화면에서 학번 5자리를 바르게 써 주세요. 예) 1반 5번 → 10105", "error");
+      if (!OK_ID.test(id)) {
+        say("첫 화면에서 학번 5자리를 써 주세요. 예) 1반 5번 → 10105", "error");
         if (typeof onBadId === "function") onBadId();
         idEl.focus(); return;
       }

@@ -103,7 +103,8 @@ function status_(d) {
 
 function submit_(d) {
   const id = String(d.studentId || "");
-  if (!ID_RE.test(id)) return { ok: false, error: "학번 형식 오류" };
+  // 제출은 숫자 5자리면 모두 받는다 (러닝페어 손님 등). 세특에서는 '세특_제외' 규칙으로 거른다.
+  if (!/^\d{5}$/.test(id)) return { ok: false, error: "학번 형식 오류" };
   const answers = d.answers || {};
   const attempts = d.attempts || {};
   const drawings = d.drawings || {};
