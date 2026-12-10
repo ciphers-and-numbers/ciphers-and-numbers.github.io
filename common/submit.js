@@ -23,6 +23,7 @@ const CN = (() => {
   const ID_RE = /^1(0[1-6])(0[1-9]|[12][0-9]|30)$/; // 우리 반 학번 (1학년 1~6반) → "n반 m번"으로 보여 줌
   // 제출은 숫자 5자리면 모두 받는다 (러닝페어 손님 등). 세특에서는 '세특_제외' 규칙으로 거른다.
   const OK_ID = /^\d{5}$/;
+  const GUEST_ID = "10130"; // 손님 제출을 guest- 탭에 남길 때 쓰는 자리 채움 학번 (시트가 형식만 검사함)
   let lesson = "";
   let onBadId = null;
   let goto = null;
@@ -325,7 +326,14 @@ const CN = (() => {
       post(body)
         .then(res => {
           // 시트 쪽이 우리 반 학번만 받는 경우(손님 학번): 오류 대신 체험 완료로 안내하고 보관하지 않는다
-          if (!res.ok && res.error === "학번 형식 오류") { store.set(SENT, sign); say("체험해 주셔서 고마워요! 😊", "ok"); return; }
+          if (!res.ok && res.error === "학번 형식 오류") {
+            // 시트가 우리 반 학번만 받는 동안: 손님 제출은 따로 된 "guest-차시" 탭에 남긴다 (학생 탭과 섞이지 않음).
+            // 그 탭의 학번 칸은 자리 채움용 번호이고, 실제로 쓴 학번은 "손님 학번" 열에 있다.
+            const guest = Object.assign({}, body, { lesson: "guest-" + lesson, studentId: GUEST_ID, subId: body.subId + "g",
+              answers: Object.assign({ "손님 학번": id }, answers) });
+            post(guest).catch(() => {});
+            store.set(SENT, sign); say("체험해 주셔서 고마워요! 😊", "ok"); return;
+          }
           if (!res.ok) throw new Error(res.error || "fail");
           done(res.count);
         })
