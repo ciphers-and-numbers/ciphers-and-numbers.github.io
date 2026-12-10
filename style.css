@@ -110,8 +110,9 @@ button{cursor:pointer}
   width:min(1180px,calc(100% - 48px));
   margin:0 auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 400px;
-  gap:36px;
+  grid-template-columns:minmax(0,480px) minmax(0,470px);
+  justify-content:center;
+  gap:clamp(36px,6vw,100px);
   align-items:center;
 }
 .eyebrow{
@@ -126,7 +127,7 @@ button{cursor:pointer}
 .eyebrow span{width:22px;height:2px;background:var(--orange)}
 .hero-title{
   margin:22px 0 0;
-  font-size:clamp(40px,6vw,70px);
+  font-size:clamp(40px,6.4vw,84px);
   line-height:1.16;
   font-weight:800;
   letter-spacing:-.045em;
@@ -145,10 +146,10 @@ button{cursor:pointer}
   animation:hl-draw .75s cubic-bezier(.22,.61,.36,1) .35s both;
 }
 .hero-desc{
-  max-width:34ch;
+  max-width:460px;
   margin:26px 0 0;
   color:#4b4f53;
-  font-size:clamp(15px,1.4vw,18px);
+  font-size:clamp(15px,1.5vw,20px);
   line-height:1.8;
 }
 .hero-desc strong{
@@ -176,7 +177,7 @@ button{cursor:pointer}
 }
 .hero-stats i{width:1px;height:12px;background:var(--line)}
 
-.hero-art{width:400px;max-width:100%;justify-self:end}
+.hero-art{width:100%;max-width:470px;justify-self:center}
 .hero-art canvas{
   width:100%;
   aspect-ratio:500/588;
