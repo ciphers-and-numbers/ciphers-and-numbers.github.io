@@ -17,9 +17,9 @@
 const WEB_APP_URL = "https://script.google.com/macros/s/AKfycby8qyRpI9g4y6S4MqrMumLNqxovFefAq2peDS1pa3sEOzJbEnvRXZTMc19ny-BmIJZb/exec"; // 앱스크립트 웹앱 배포 후 "https://script.google.com/macros/s/.../exec" 를 넣습니다.
 
 const CN = (() => {
-  // 학번으로 제출한 답 불러오기: 러닝페어(12/10) 외부 공개 동안 끔. 다른 사람이 학번만 써서 학생 답을 볼 수 없게.
-  // 수업에서 다시 쓰려면 true로 바꾸고 페이지들의 submit.js 버전 번호를 올린다.
-  const LOAD_ENABLED = false;
+  // 학번으로 제출한 답 불러오기. 러닝페어(12/10) 동안 false로 껐다가 행사 뒤 다시 켬(v25).
+  // 끄려면 false로 바꾸고 페이지들의 submit.js 버전 번호를 올린다.
+  const LOAD_ENABLED = true;
   const ID_RE = /^1(0[1-6])(0[1-9]|[12][0-9]|30)$/; // 우리 반 학번 (1학년 1~6반) → "n반 m번"으로 보여 줌
   // 제출은 숫자 5자리면 모두 받는다 (러닝페어 손님 등). 세특에서는 '세특_제외' 규칙으로 거른다.
   const OK_ID = /^\d{5}$/;
