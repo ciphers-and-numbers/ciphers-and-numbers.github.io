@@ -310,7 +310,7 @@
           <li>배운 내용 떠올려 쓰기 <span class="time">20분</span></li>
           <li>나만의 암호 정리하기 <span class="time">10분</span></li>
           <li>돌아보며 성찰 쓰기 <span class="time">30분</span></li>
-          <li>확인하고 인쇄·제출하기 <span class="time">10분</span></li>
+          <li>확인하고 제출하기 <span class="time">10분</span></li>
         </ol>
         <p class="extra">내가 쓴 답이 A4 한 장으로 정리돼요. 답은 홈페이지에 공개되지 않고, 제출하면 선생님께 전달돼요.</p>
       </div>
@@ -401,9 +401,9 @@
       </div>
     </div>
   </section>
-  <section class="slide workspace print-slide" data-title="확인하고 인쇄·제출">
+  <section class="slide workspace print-slide" data-title="확인하고 제출하기">
     <div class="panel">
-      <div class="panel-head no-print"><div class="panel-title">나의 포트폴리오 미리 보기</div><div class="panel-desc">이 모양 그대로 A4 한 장에 인쇄돼요. 이름은 인쇄한 뒤 손으로 쓰세요.</div></div>
+      <div class="panel-head no-print"><div class="panel-title">나의 포트폴리오 미리 보기</div><div class="panel-desc">내 답이 이 모양의 A4 한 장으로 정리돼요. 인쇄는 선생님이 해요.</div></div>
       <div class="panel-body">
         <div class="a4-view" id="a4View"><div class="a4" id="a4"><div class="a4-in" id="a4In">
           <div class="a4-head"><b>나의 암호와 수 포트폴리오</b><span>학번 <span id="pId" class="num"></span>　이름 <i class="a4-name"></i></span></div>
@@ -425,21 +425,18 @@
       </div>
     </div>
     <div class="panel no-print">
-      <div class="panel-head"><div class="panel-title">제출하고 인쇄하기 <span class="time">10분</span></div></div>
+      <div class="panel-head"><div class="panel-title">제출하기 <span class="time">10분</span></div></div>
       <div class="panel-body">
         <p class="ans">학번: <b id="studentIdView" class="num"></b> <button class="btn mini" type="button" id="changeIdBtn">학번 바꾸기</button></p>
         <div class="row-btn">
           <button class="btn primary" id="submitBtn" type="button">제출하기</button>
-          <button class="btn" id="printBtn" type="button">인쇄하기 · PDF 저장</button>
         </div>
         <p class="status" id="submitStatus" aria-live="polite"></p>
         <div id="emptyList" class="empty-list"></div>
         <ul>
-          <li>먼저 제출한 다음 인쇄하세요. 고친 뒤 다시 제출해도 됩니다.</li>
-          <li>PDF로 저장하려면 인쇄 화면에서 프린터 대신 'PDF로 저장'을 고르세요.</li>
-          <li>인쇄 화면이 안 나오면 크롬이나 사파리로 이 페이지를 여세요.</li>
+          <li>미리 보기를 읽어 보고 제출하세요. 고친 뒤 다시 제출해도 됩니다.</li>
           <li>쓰던 답은 이 기기에만 남아요. 다른 기기에서는 이어 쓸 수 없으니 한 기기에서 끝내세요.</li>
-          <li>함께 쓰는 기기라면 제출과 인쇄를 마친 뒤 맨 위 '처음부터'를 눌러 내 답을 지우세요.</li>
+          <li>함께 쓰는 기기라면 제출을 마친 뒤 맨 위 '처음부터'를 눌러 내 답을 지우세요.</li>
         </ul>
       </div>
     </div>
@@ -495,7 +492,7 @@
   document.addEventListener("change", drawSheet);
   new ResizeObserver(drawSheet).observe(view);
   drawSheet();
-  document.getElementById("printBtn").onclick = () => { drawSheet(); window.print(); };
+  window.addEventListener("beforeprint", drawSheet);
 </script>
 </body>
 </html>
