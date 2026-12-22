@@ -26,6 +26,7 @@ const CN = (() => {
   const GUEST_ID = "10130"; // 손님 제출을 guest- 탭에 남길 때 쓰는 자리 채움 학번 (시트가 형식만 검사함)
   let lesson = "";
   let onBadId = null;
+  let pageLoad = true; // 페이지에서 Deck.init({ load: false })로 끄면 그 페이지는 제출한 답을 불러오지 않는다 (포트폴리오)
   let goto = null;
   let current = 0;
   const attempts = {};
@@ -358,7 +359,7 @@ const CN = (() => {
   // 다른 기기에서 이어 하기: 그 학번이 이 차시에 마지막으로 제출한 답을 시트에서 불러온다.
   // 인터넷이 없거나 제출 기록이 없으면 아무것도 하지 않는다. (손그림은 불러오지 않음)
   function loadSubmitted(id, sayId, showId) {
-    if (!LOAD_ENABLED || !WEB_APP_URL) return;
+    if (!LOAD_ENABLED || !pageLoad || !WEB_APP_URL) return;
     post({ action: "load", lesson, studentId: id })
       .then(res => {
         if (!res || !res.ok || !res.found || !res.answers) return;
@@ -437,6 +438,7 @@ const CN = (() => {
     lesson = opts.lesson;
     onBadId = opts.onBadId || null;
     goto = opts.goto || null;
+    pageLoad = opts.load !== false;
     loadDraft();
     fields().forEach(el => {
       // 이름표(label)가 없는 칸은 화면 읽기 프로그램이 읽을 이름을 붙인다

@@ -64,7 +64,7 @@ const Deck = (() => {
     });
     show((parseInt(location.hash.slice(1), 10) || 1) - 1);
     if (typeof CN !== "undefined" && opts.lesson) {
-      CN.init({ lesson: opts.lesson, onBadId: () => show(0), goto: k => show(k) });
+      CN.init({ lesson: opts.lesson, load: opts.load, onBadId: () => show(0), goto: k => show(k) });
       CN.refresh(now);
     }
     const ch = document.getElementById("changeIdBtn");

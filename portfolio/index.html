@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포트폴리오 포스터와 성찰 | 암호와 수</title>
+<title>나의 포트폴리오와 성찰 | 암호와 수</title>
 <style>
   /* ===== 공통 테마 =====
      이 :root 블록과 아래 "공통 셸" 영역은 모든 도구가 동일하게 유지합니다.
@@ -232,26 +232,41 @@
 
 
   /* ===== 도구 전용 CSS는 여기부터 (공통 슬라이드 디자인은 ../common/deck.css) ===== */
-  .trip{border-collapse:collapse;width:100%;background:#fff;font-size:.86em}
-  .trip th,.trip td{border:1px solid #e3ded4;padding:6px 8px;vertical-align:middle;text-align:left}
-  .trip th{background:var(--panel-2)}
-  .trip td:first-child{white-space:nowrap}
-  .trip input{width:100%;min-width:8em}
-  .gw td:first-child input{min-width:5em}
-  .must li{margin-bottom:.2em}
-  .sketch{width:100%;aspect-ratio:148/210;max-height:58vh;border:1px solid #d8d2c7;border-radius:10px;background:#fff;display:block;margin-bottom:8px}
-  @media (max-width:520px){ .trip{font-size:.8em} .trip th:nth-child(2),.trip td:nth-child(2){display:none} }
-  .multi{display:flex;flex-wrap:wrap;gap:6px;margin:.3em 0 .8em}
-  .multi label{display:flex;align-items:center;gap:8px;min-height:42px;background:#fff;border:1px solid #d8d2c7;border-radius:999px;padding:8px 14px;font-size:.88em;font-weight:700;cursor:pointer}
-  .multi input{width:22px;height:22px;accent-color:#15171a}
-  .slide .multi input[type=checkbox]{width:22px;height:22px}
-  .stars{display:inline-flex;gap:2px}
-  .stars button{border:0;background:none;font-size:1.5em;line-height:1;cursor:pointer;color:#d8d2c7;padding:0 2px}
-  .stars button.on{color:#ff9d2e}
-  .rate{border-collapse:collapse;width:100%;background:#fff;font-size:.9em}
-  .rate td,.rate th{border:1px solid #e3ded4;padding:6px 8px;text-align:left;vertical-align:middle}
-  .rate th{background:var(--panel-2)}
-  .rate td:first-child,.rate td:last-child{white-space:nowrap}
+  .slide .ans.block input,.slide .ans.block select{font-family:inherit;letter-spacing:0;width:100%}
+  .count{display:block;text-align:right;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+  .count.full{color:#b44634}
+  .again{display:inline-block;margin-left:4px;padding:4px 6px;font-size:13px;font-weight:700;color:#b2391b}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media (max-width:520px){ .two{grid-template-columns:1fr} }
+  .row-btn{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .row-btn .btn{min-height:44px;font-size:15px;padding:10px 20px}
+
+  /* A4 1면 미리 보기 = 인쇄 모양 (안쪽 718×990px = 190×262mm, 바깥 여백 10mm) */
+  .a4-view{position:relative;overflow:hidden;width:100%;max-width:794px;margin:0 auto;border:1px solid #d8d2c7;background:#fff}
+  .a4{--fs:13px;width:794px;height:1066px;padding:38px;background:#fff;color:#15171a;transform-origin:0 0;letter-spacing:-.02em;font-size:var(--fs);line-height:1.42}
+  .a4-in{width:718px;height:990px;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+  .a4-in>*{flex:none}
+  .a4-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #15171a;padding-bottom:6px}
+  .a4-head b{font-size:23px;line-height:1.2;letter-spacing:-.04em}
+  .a4-head span{font-size:13px;font-weight:700}
+  .a4-name{display:inline-block;width:110px;border-bottom:1px solid #15171a;height:1.3em;vertical-align:bottom}
+  .a4 h2{margin:0;font-size:14px;line-height:1.3;font-weight:800;padding-left:8px;border-left:4px solid var(--accent)}
+  .a4 table{border-collapse:collapse;width:100%;table-layout:fixed}
+  .a4 td,.a4 th{border:1px solid #cfc8bb;padding:3px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere;height:1.9em}
+  .a4 th{width:104px;white-space:nowrap;background:#f4f1e9;font-weight:800;vertical-align:middle}
+  .a4-ref{flex:1 0 auto!important;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px}
+  .a4-ref div{border:1px solid #cfc8bb;border-radius:8px;padding:6px 9px;overflow-wrap:anywhere;min-width:0}
+  .a4-ref b{display:block;color:#b2391b;margin-bottom:2px}
+  .a4-last{border:2px solid #15171a;border-radius:8px;background:#f7fbdc;padding:8px 11px;overflow-wrap:anywhere;font-weight:700}
+
+  @page{size:A4 portrait;margin:10mm}
+  @media print{
+    html,body{background:#fff!important;min-height:0!important;height:auto!important}
+    .topbar,.deck-nav,.slide .panel.no-print,.slide .panel-head.no-print,.slide:not(.print-slide){display:none!important}
+    .app,.slide.print-slide,.print-slide .panel:not(.no-print),.print-slide .panel-body{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important;overflow:visible!important;max-width:none!important}
+    .a4-view{border:0;max-width:none;width:718px;height:990px!important;margin:0}
+    .a4{transform:none!important;padding:0;width:718px;height:990px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
 </style>
 <link rel="stylesheet" href="../common/deck.css?v=4">
 </head>
@@ -270,8 +285,8 @@
       <span class="top-divider" aria-hidden="true"></span>
       <div class="title-row">
         <div class="eyebrow"><span></span>주제선택 · 암호와 수</div>
-        <h1>포트폴리오 포스터와 <em>성찰</em></h1>
-        <p class="subtitle">암호 여행을 A5 포스터로 정리하고, 친구 포스터의 암호에 도전하며 마무리합니다.</p>
+        <h1>나의 포트폴리오와 <em>성찰</em></h1>
+        <p class="subtitle">질문에 답을 쓰면 A4 한 장짜리 나의 포트폴리오가 됩니다.</p>
       </div>
     </div>
   </div>
@@ -292,139 +307,139 @@
       <div class="panel-head"><div class="panel-title">오늘 할 일</div></div>
       <div class="panel-body">
         <ol>
-          <li>나의 암호 여행 돌아보기 <span class="time">10분</span></li>
-          <li>A5 포스터 설계하기 <span class="time">10분</span></li>
-          <li>A5 포스터 만들기 <span class="time">30분</span></li>
-          <li>갤러리 워크: 친구 포스터 둘러보기 <span class="time">15분</span></li>
-          <li>최종 성찰 일지 <span class="time">7분</span></li>
+          <li>배운 내용 떠올려 쓰기 <span class="time">20분</span></li>
+          <li>나만의 암호 정리하기 <span class="time">10분</span></li>
+          <li>돌아보며 성찰 쓰기 <span class="time">30분</span></li>
+          <li>확인하고 인쇄·제출하기 <span class="time">10분</span></li>
         </ol>
-        <p class="extra">오늘은 그동안의 암호 여행을 A5 포트폴리오 포스터로 정리하고, 친구 포스터의 암호에 도전해요.</p>
+        <p class="extra">내가 쓴 답이 A4 한 장으로 정리돼요. 답은 홈페이지에 공개되지 않고, 제출하면 선생님께 전달돼요.</p>
       </div>
     </div>
   </section>
-  <section class="slide workspace" data-title="활동 1 암호 여행 돌아보기">
+  <section class="slide workspace" data-title="배운 내용 ① 암호의 시작">
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">활동 1. 나의 암호 여행 돌아보기 (그때 무엇을 했는지 떠올려 보세요) <span class="time">10분</span></div></div>
+      <div class="panel-head"><div class="panel-title">스키테일 암호 <span class="time">5분</span></div></div>
       <div class="panel-body">
-        <table class="trip">
-          <tr><th>암호</th><th>숨어 있는 수학</th><th>한 줄로 기억하기 (배운 점, 재미있던 점)</th></tr>
-          <tr><td><b>스키테일</b></td><td>같은 면의 글자는 n칸 간격 → 배수</td><td><input data-q="여행 스키테일 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-          <tr><td><b>시저 암호</b></td><td>C = P + k, 합이 26 이상이면 26을 뺀다 (25 + 1 = 26 → 0, A) → 정수의 덧셈·뺄셈</td><td><input data-q="여행 시저 암호 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-          <tr><td><b>모스 부호</b></td><td>신호 k개로 2ᵏ가지, 0과 1 → 거듭제곱·이진법</td><td><input data-q="여행 모스 부호 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-          <tr><td><b>바코드·QR</b></td><td>홀수합 + 3×짝수합 + 체크숫자 = 10의 배수</td><td><input data-q="여행 바코드·QR 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-          <tr><td><b>소수·RSA</b></td><td>곱하기는 쉽고 쪼개기는 어렵다 → 소수·소인수분해</td><td><input data-q="여행 소수·RSA 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-          <tr><td><b>나만의 암호</b></td><td>나만의 규칙을 식으로 → 문자와 식</td><td><input data-q="여행 나만의 암호 한 줄 기억" maxlength="80" autocomplete="off"></td></tr>
-        </table>
+        <label class="ans block">글자 수와 막대의 면 수는 어떤 관계가 있나요?<textarea data-q="배움 스키테일" rows="4" maxlength="90"></textarea></label> <a class="again" href="../scytale/" target="_blank" rel="noopener">다시 보기 ↗</a>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">가장 기억에 남는 암호</div></div>
+      <div class="panel-head"><div class="panel-title">시저 암호 <span class="time">5분</span></div></div>
       <div class="panel-body">
-        <label class="ans block">가장 기억에 남는 암호 하나
-          <select data-q="여행 가장 기억에 남는 암호"><option value="">고르기</option><option>스키테일</option><option>시저 암호</option><option>모스 부호</option><option>바코드·QR</option><option>소수·RSA</option><option>나만의 암호</option></select></label>
-        <label class="ans block">그 까닭은?<textarea data-q="여행 기억에 남는 까닭" rows="4"></textarea></label>
+        <label class="ans block">암호를 만들고 풀 때 덧셈과 뺄셈을 어떻게 쓰나요?<textarea data-q="배움 시저 암호" rows="4" maxlength="90"></textarea></label> <a class="again" href="../caesar-cipher/" target="_blank" rel="noopener">다시 보기 ↗</a>
       </div>
     </div>
   </section>
-  <section class="slide workspace" data-title="활동 2 포스터 설계">
+  <section class="slide workspace" data-title="배운 내용 ② 수와 신호">
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">활동 2. A5 포스터 설계하기 (지난 시간 최종 암호를 떠올려서) <span class="time">10분</span></div></div>
+      <div class="panel-head"><div class="panel-title">모스 부호와 바코드 <span class="time">6분</span></div></div>
       <div class="panel-body">
-        <p>✅ 포스터에 꼭 들어갈 것</p>
-        <ol class="must">
-          <li>내 암호 이름과 한 줄 소개</li>
-          <li>암호화 규칙 (식으로!)과 복호화 방법</li>
-          <li>예시: 원래 메시지 → 암호문</li>
-          <li>숨어 있는 수학 (어떤 수학을 썼는지)</li>
-          <li>업그레이드 이야기 (개선 전 → 후)</li>
-          <li>관람객 도전 문제: 친구가 풀어 볼 짧은 암호문과 힌트</li>
-        </ol>
-        <div class="note">식과 암호문은 크고 진하게! 도전 문제의 열쇠는 숨겨 두세요.</div>
+        <label class="ans block"><b>모스 부호</b>: 신호가 1개 늘 때마다 만들 수 있는 조합의 수는 어떻게 달라지나요?<textarea data-q="배움 모스 부호" rows="3" maxlength="90"></textarea></label> <a class="again" href="../morse-binary/" target="_blank" rel="noopener">다시 보기 ↗</a>
+        <label class="ans block"><b>바코드</b>: 체크숫자는 왜 필요한가요?<textarea data-q="배움 바코드" rows="3" maxlength="90"></textarea></label> <a class="again" href="../barcode-qr/" target="_blank" rel="noopener">다시 보기 ↗</a>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">나의 최종 암호 다시 쓰기</div></div>
+      <div class="panel-head"><div class="panel-title">소수와 RSA 암호 <span class="time">4분</span></div></div>
       <div class="panel-body">
-        <label class="ans block">이름<input data-q="포스터 암호 이름" maxlength="30" autocomplete="off"></label>
-        <label class="ans block">규칙 (식)<textarea data-q="포스터 규칙 식" rows="2"></textarea></label>
-        <label class="ans block">복호화<textarea data-q="포스터 복호화" rows="2"></textarea></label>
-        <p><b>관람객 도전 문제 미리 정하기</b></p>
-        <label class="ans block">원래 메시지<input data-q="도전문제 원래 메시지" maxlength="40" autocomplete="off"></label>
-        <label class="ans block">암호문<input data-q="도전문제 암호문" maxlength="60" autocomplete="off"></label>
-        <label class="ans block">힌트 1개<input data-q="도전문제 힌트" maxlength="60" autocomplete="off"></label>
+        <label class="ans block">두 소수를 곱하기와, 곱한 수를 다시 두 소수로 쪼개기 가운데 무엇이 더 어렵나요? 왜 그런가요?<textarea data-q="배움 RSA" rows="4" maxlength="90"></textarea></label> <a class="again" href="../prime-rsa/" target="_blank" rel="noopener">다시 보기 ↗</a>
       </div>
     </div>
   </section>
-  <section class="slide workspace" data-title="활동 3 포스터 만들기">
+  <section class="slide workspace" data-title="나만의 암호">
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">A5 배치 스케치 <span class="time">스케치 5분</span></div></div>
+      <div class="panel-head"><div class="panel-title">내가 만든 암호 <span class="time">5분</span></div></div>
       <div class="panel-body">
-        <p>손가락이나 펜으로 포스터의 배치를 먼저 그려 보세요. (제출하면 그림도 함께 저장돼요)</p>
-        <canvas data-draw="포스터 배치 스케치" class="sketch"></canvas>
+        <label class="ans block">암호 이름<input data-q="암호 이름" maxlength="20" autocomplete="off"></label>
+        <label class="ans block">규칙 (식이나 말로)<textarea data-q="암호 규칙" rows="3" maxlength="100" placeholder="친구가 읽고 따라 할 수 있게 써 보세요."></textarea></label>
+        <div class="two">
+        <label class="ans block">예시: 원래 메시지<input data-q="암호 원래 메시지" maxlength="25" autocomplete="off"></label>
+        <label class="ans block">예시: 암호문<input data-q="암호 암호문" maxlength="50" autocomplete="off"></label>
+        </div>
+        <a class="again" href="../my-cipher/" target="_blank" rel="noopener">나만의 암호 다시 보기 ↗</a>
+        <a class="again" href="../cipher-battle/" target="_blank" rel="noopener">해독 대결 다시 보기 ↗</a>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">활동 3. A5 포스터 만들기 (나눠 준 A5 종이에 제작) <span class="time">25분</span></div></div>
+      <div class="panel-head"><div class="panel-title">암호 들여다보기 <span class="time">5분</span></div></div>
       <div class="panel-body">
-        <p>완성하면 꼭 들어갈 것을 하나씩 확인해요.</p>
-        <input type="hidden" data-q="포스터 완성 체크">
-        <div class="multi"><label><input type="checkbox" value="① 이름과 한 줄 소개">① 이름과 한 줄 소개</label><label><input type="checkbox" value="② 규칙과 복호화">② 규칙과 복호화</label><label><input type="checkbox" value="③ 예시">③ 예시</label><label><input type="checkbox" value="④ 숨어 있는 수학">④ 숨어 있는 수학</label><label><input type="checkbox" value="⑤ 업그레이드 이야기">⑤ 업그레이드 이야기</label><label><input type="checkbox" value="⑥ 관람객 도전 문제">⑥ 관람객 도전 문제</label></div>
-      </div>
-    </div>
-  </section>
-  <section class="slide workspace" data-title="활동 4 갤러리 워크">
-    <div class="panel">
-      <div class="panel-head"><div class="panel-title">활동 4. 갤러리 워크: 친구 포스터 둘러보기 (친구의 도전 문제를 풀어 보세요) <span class="time">15분</span></div></div>
-      <div class="panel-body">
-        <table class="trip gw">
-          <tr><th>친구 이름</th><th>도전 문제 해독 결과</th><th>칭찬 한마디 / 제안 한마디</th></tr>
-          <tr><td><input data-q="갤러리1 친구 이름" maxlength="20" autocomplete="off"></td><td><input data-q="갤러리1 해독 결과" maxlength="60" autocomplete="off"></td><td><input data-q="갤러리1 칭찬과 제안" maxlength="100" autocomplete="off"></td></tr>
-          <tr><td><input data-q="갤러리2 친구 이름" maxlength="20" autocomplete="off"></td><td><input data-q="갤러리2 해독 결과" maxlength="60" autocomplete="off"></td><td><input data-q="갤러리2 칭찬과 제안" maxlength="100" autocomplete="off"></td></tr>
-          <tr><td><input data-q="갤러리3 친구 이름" maxlength="20" autocomplete="off"></td><td><input data-q="갤러리3 해독 결과" maxlength="60" autocomplete="off"></td><td><input data-q="갤러리3 칭찬과 제안" maxlength="100" autocomplete="off"></td></tr>
-        </table>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><div class="panel-title">둘러보고 나서</div></div>
-      <div class="panel-body">
-        <label class="ans block">가장 인상 깊었던 친구의 암호와 그 까닭은?<textarea data-q="갤러리 가장 인상 깊은 암호" rows="5"></textarea></label>
+        <label class="ans block">어떤 수학이 숨어 있나요?<textarea data-q="암호 숨은 수학" rows="3" maxlength="70"></textarea></label>
+        <label class="ans block">처음보다 어떻게 고쳤나요? 또는 앞으로 어떻게 고치고 싶나요?<textarea data-q="암호 고친 점" rows="3" maxlength="90"></textarea></label>
+        <div class="note">메시지에 친구의 진짜 이름은 쓰지 마세요.</div>
       </div>
     </div>
   </section>
-  <section class="slide workspace" data-title="활동 5 최종 성찰">
+  <section class="slide workspace" data-title="성찰 ① 나의 배움">
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">활동 5. 최종 성찰 일지 <span class="time">7분</span></div></div>
+      <div class="panel-head"><div class="panel-title">가장 기억에 남는 활동 <span class="time">5분</span></div></div>
       <div class="panel-body">
-        <p>1. 핵심 질문에 대한 나의 답</p>
-        <label class="ans block">"수학적 규칙은 ( ) 때문에 정보를 안전하게 전달하는 언어가 된다."<textarea data-q="최종성찰1 핵심 질문의 답" rows="4" placeholder="빈칸에 들어갈 말과 까닭을 함께 써 보세요."></textarea></label>
+        <label class="ans block">활동 고르기<select data-q="성찰 기억에 남는 활동"><option value="">고르기</option><option>스키테일 암호</option><option>시저 암호</option><option>모스 부호</option><option>바코드와 QR코드</option><option>소수와 RSA 암호</option><option>나만의 암호</option><option>해독 대결</option><option>학생이 만든 암호</option></select></label>
+        <label class="ans block">왜 기억에 남나요? 그때 무엇을 했나요?<textarea data-q="성찰 기억에 남는 까닭" rows="5" maxlength="130"></textarea></label>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">이 수업을 통해 나는</div></div>
+      <div class="panel-head"><div class="panel-title">어려움과 변화 <span class="time">10분</span></div></div>
       <div class="panel-body">
-        <label class="ans block">2. 이 수업을 통해 나는 이렇게 달라졌다 (수학, AI 활용, 친구와의 소통 중에서)<textarea data-q="최종성찰2 달라진 점" rows="6"></textarea></label>
+        <label class="ans block">어려웠던 점은 무엇이고, 어떻게 해결했나요?<textarea data-q="성찰 어려웠던 점과 해결" rows="4" maxlength="130" placeholder="아직 해결하지 못했다면 무엇을 해 보았는지 써도 좋아요."></textarea></label>
+        <label class="ans block">수학에 대한 생각이 수업 전과 비교해 어떻게 달라졌나요?<textarea data-q="성찰 수학 생각의 변화" rows="4" maxlength="130" placeholder="달라지지 않았다면 그 까닭을 써도 좋아요."></textarea></label>
       </div>
     </div>
   </section>
-  <section class="slide workspace" data-title="제출하기">
+  <section class="slide workspace" data-title="성찰 ② 나와 친구">
     <div class="panel">
-      <div class="panel-head"><div class="panel-title">제출하기</div><div class="panel-desc">학번은 첫 화면에서 쓴 것이 그대로 쓰입니다.</div></div>
+      <div class="panel-head"><div class="panel-title">함께, 그리고 앞으로 <span class="time">10분</span></div></div>
+      <div class="panel-body">
+        <label class="ans block">친구나 인공지능과 함께하며 배운 점은 무엇인가요?<textarea data-q="성찰 함께 배운 점" rows="3" maxlength="130" placeholder="친구 이름 대신 '친구', '짝'이라고 써 주세요."></textarea></label>
+        <label class="ans block">이 수업에서 스스로 칭찬하고 싶은 점은 무엇인가요?<textarea data-q="성찰 칭찬하고 싶은 점" rows="3" maxlength="130"></textarea></label>
+        <label class="ans block">더 알아보고 싶은 것은 무엇인가요?<textarea data-q="성찰 더 알아보고 싶은 것" rows="3" maxlength="130"></textarea></label>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">한 문장으로 마무리 <span class="time">5분</span></div></div>
+      <div class="panel-body">
+        <label class="ans block">나에게 암호와 수는 (　　)이다.<input data-q="성찰 한 문장" maxlength="20" autocomplete="off" placeholder="괄호에 들어갈 말"></label>
+        <label class="ans block">왜냐하면…<textarea data-q="성찰 한 문장 까닭" rows="3" maxlength="90"></textarea></label>
+      </div>
+    </div>
+  </section>
+  <section class="slide workspace print-slide" data-title="확인하고 인쇄·제출">
+    <div class="panel">
+      <div class="panel-head no-print"><div class="panel-title">나의 포트폴리오 미리 보기</div><div class="panel-desc">이 모양 그대로 A4 한 장에 인쇄돼요. 이름은 인쇄한 뒤 손으로 쓰세요.</div></div>
+      <div class="panel-body">
+        <div class="a4-view" id="a4View"><div class="a4" id="a4"><div class="a4-in" id="a4In">
+          <div class="a4-head"><b>나의 암호와 수 포트폴리오</b><span>학번 <span id="pId" class="num"></span>　이름 <i class="a4-name"></i></span></div>
+          <h2>배운 내용</h2>
+          <table><tr><th>스키테일</th><td colspan="3" data-p="배움 스키테일"></td></tr><tr><th>시저 암호</th><td colspan="3" data-p="배움 시저 암호"></td></tr><tr><th>모스 부호</th><td colspan="3" data-p="배움 모스 부호"></td></tr><tr><th>바코드</th><td colspan="3" data-p="배움 바코드"></td></tr><tr><th>소수와 RSA</th><td colspan="3" data-p="배움 RSA"></td></tr></table>
+          <h2>나만의 암호: <span data-p="암호 이름"></span></h2>
+          <table><tr><th>규칙</th><td colspan="3" data-p="암호 규칙"></td></tr><tr><th>예시</th><td colspan="3"><span data-p="암호 원래 메시지"></span> → <b data-p="암호 암호문"></b></td></tr><tr><th>숨은 수학</th><td colspan="3" data-p="암호 숨은 수학"></td></tr><tr><th>고친 점</th><td colspan="3" data-p="암호 고친 점"></td></tr></table>
+          <h2>성찰</h2>
+          <div class="a4-ref">
+            <div><b>가장 기억에 남는 활동: <span data-p="성찰 기억에 남는 활동"></span></b><span data-p="성찰 기억에 남는 까닭"></span></div>
+            <div><b>어려웠던 점과 해결한 방법</b><span data-p="성찰 어려웠던 점과 해결"></span></div>
+            <div><b>수학에 대한 생각의 변화</b><span data-p="성찰 수학 생각의 변화"></span></div>
+            <div><b>친구나 인공지능과 함께하며 배운 점</b><span data-p="성찰 함께 배운 점"></span></div>
+            <div><b>스스로 칭찬하고 싶은 점</b><span data-p="성찰 칭찬하고 싶은 점"></span></div>
+            <div><b>더 알아보고 싶은 것</b><span data-p="성찰 더 알아보고 싶은 것"></span></div>
+          </div>
+          <div class="a4-last">나에게 암호와 수는 ( <span data-p="성찰 한 문장"></span> )이다. 왜냐하면 <span data-p="성찰 한 문장 까닭"></span></div>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="panel no-print">
+      <div class="panel-head"><div class="panel-title">제출하고 인쇄하기 <span class="time">10분</span></div></div>
       <div class="panel-body">
         <p class="ans">학번: <b id="studentIdView" class="num"></b> <button class="btn mini" type="button" id="changeIdBtn">학번 바꾸기</button></p>
-        <button class="btn primary" id="submitBtn" type="button" style="margin-top:12px">제출하기</button>
+        <div class="row-btn">
+          <button class="btn primary" id="submitBtn" type="button">제출하기</button>
+          <button class="btn" id="printBtn" type="button">인쇄하기 · PDF 저장</button>
+        </div>
         <p class="status" id="submitStatus" aria-live="polite"></p>
         <div id="emptyList" class="empty-list"></div>
-      </div>
-    </div>
-    <div class="panel">
-      <div class="panel-head"><div class="panel-title">알아 두기</div></div>
-      <div class="panel-body">
         <ul>
-          <li>아래쪽 점은 슬라이드마다의 진행 상황이에요. 꽉 찬 점은 다 한 슬라이드, 테두리만 있는 점은 아직 빈칸이나 '맞음'이 안 나온 답이 있는 슬라이드예요. 확인 버튼이 있는 칸은 '맞음'이 나와야 다 한 것으로 세요. 점을 누르면 그 슬라이드로 가요.</li>
-          <li>여러 번 제출해도 됩니다. 답을 고친 뒤 제출하면 새로 저장되고, 고친 것이 없으면 다시 저장되지 않아요. 빈칸이 있으면 제출 버튼을 한 번 더 눌러야 제출돼요.</li>
-          <li>쓰던 답은 이 기기에 저장되어, 새로고침해도 남아 있습니다.</li>
-          <li>인터넷이 끊기면 이 기기에 보관했다가 다시 보냅니다.</li>
-          <li>포스터 배치 스케치 그림도 제출할 때 함께 저장돼요.</li>
+          <li>먼저 제출한 다음 인쇄하세요. 고친 뒤 다시 제출해도 됩니다.</li>
+          <li>PDF로 저장하려면 인쇄 화면에서 프린터 대신 'PDF로 저장'을 고르세요.</li>
+          <li>인쇄 화면이 안 나오면 크롬이나 사파리로 이 페이지를 여세요.</li>
+          <li>쓰던 답은 이 기기에만 남아요. 다른 기기에서는 이어 쓸 수 없으니 한 기기에서 끝내세요.</li>
+          <li>함께 쓰는 기기라면 제출과 인쇄를 마친 뒤 맨 위 '처음부터'를 눌러 내 답을 지우세요.</li>
         </ul>
       </div>
     </div>
@@ -442,8 +457,8 @@
 
 <!-- 홈페이지 이름을 site-config.js에서 가져와 상단에 표시합니다 -->
 <script src="../site-config.js"></script>
-<script src="../common/submit.js?v=25"></script>
-<script src="../common/deck.js?v=1"></script>
+<script src="../common/submit.js?v=26"></script>
+<script src="../common/deck.js?v=2"></script>
 <script>
   if (typeof SITE !== "undefined") {
     document.querySelectorAll("[data-site]").forEach(el => {
@@ -453,25 +468,34 @@
 </script>
 <script>
   // ===== 도구 전용 JavaScript는 여기부터 =====
-  // 여러 개 고르기(체크) → 숨은 칸에 쉼표로 저장
-  document.querySelectorAll(".multi").forEach(m => {
-    const h = m.previousElementSibling, boxes = [...m.querySelectorAll("input")];
-    const save = () => { h.value = boxes.filter(b => b.checked).map(b => b.value).join(", "); h.dispatchEvent(new Event("input", { bubbles: true })); };
-    boxes.forEach(b => b.addEventListener("change", save));
-    m._load = () => { const on = (h.value || "").split(", "); boxes.forEach(b => (b.checked = on.includes(b.value))); };
-  });
-  // 별점 → 숨은 칸에 숫자로 저장
-  document.querySelectorAll(".stars").forEach(s => {
-    const h = s.previousElementSibling;
-    s.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n}점">★</button>`).join("");
-    const paint = () => [...s.children].forEach(b => b.classList.toggle("on", +b.dataset.n <= +(h.value || 0)));
-    s.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; h.value = b.dataset.n; h.dispatchEvent(new Event("input", { bubbles: true })); paint(); });
-    s._load = paint;
+  Deck.init({ lesson: "portfolio", load: false }); // load: false → 학번만으로 남의 성찰을 불러올 수 없게 함
+
+  const $q = n => document.querySelector(`[data-q="${n}"]`);
+  const view = document.getElementById("a4View"), a4 = document.getElementById("a4"), a4In = document.getElementById("a4In");
+
+  // 남은 글자 수
+  document.querySelectorAll("textarea[data-q]").forEach(t => {
+    const c = document.createElement("small"); c.className = "count"; t.after(c);
+    const paint = () => { c.textContent = `${t.value.length} / ${t.maxLength}자`; c.classList.toggle("full", t.value.length >= t.maxLength); };
+    t.addEventListener("input", paint); paint();
   });
 
-  // 슬라이드 넘기기·영상·입력·제출 (공통 파일)
-  Deck.init({ lesson: "portfolio" });
-  document.querySelectorAll(".multi,.stars").forEach(x => x._load && x._load()); // 저장된 선택 다시 표시
+  // 답을 A4 종이에 옮기고, 넘치면 글자를 조금씩 줄여 1면에 맞춘다
+  function drawSheet() {
+    document.getElementById("pId").textContent = document.getElementById("studentId").value || "_____";
+    a4.querySelectorAll("[data-p]").forEach(e => { e.textContent = $q(e.dataset.p).value.replace(/\s+/g, " ").trim(); });
+    if (!view.clientWidth) return; // 다른 슬라이드를 보는 중
+    let fs = 15.5;
+    do { a4.style.setProperty("--fs", fs + "px"); fs -= .25; } while (fs >= 8 && a4In.scrollHeight > a4In.clientHeight);
+    const k = view.clientWidth / 794;
+    a4.style.transform = `scale(${k})`;
+    view.style.height = 1066 * k + "px";
+  }
+  document.addEventListener("input", drawSheet);
+  document.addEventListener("change", drawSheet);
+  new ResizeObserver(drawSheet).observe(view);
+  drawSheet();
+  document.getElementById("printBtn").onclick = () => { drawSheet(); window.print(); };
 </script>
 </body>
 </html>
